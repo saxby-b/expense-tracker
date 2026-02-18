@@ -16,28 +16,25 @@ const expenses = [
   62.88
 ];
 
-// Display your expenses in a list
 for (let exp of expenses) {
   let li = document.createElement("li");
   li.innerText = `$ ${exp}`;
   expensesList.append(li);
 }
 
-// Write showMinMax function here
-const showMinMax = function(expenses) {
-    const min = Math.min(...expenses);
-    const max = Math.max(...expenses);
-    let listItemMin = document.createElement("li");
-    let listItemMax = document.createElement("li");
-    listItemMin.innerText = `Min: ${min}`;
-    listItemMax.innerText = `Max: ${max}`;
-    results.append(listItemMin);
-    results.append(listItemMax);
-    results.classList.remove("hide");
+const showMinMax = function (expenses) {
+  const min = Math.min(...expenses);
+  const max = Math.max(...expenses);
+  let listItemMin = document.createElement("li");
+  let listItemMax = document.createElement("li");
+  listItemMin.innerText = `Min: ${min}`;
+  listItemMax.innerText = `Max: ${max}`;
+  results.append(listItemMin);
+  results.append(listItemMax);
+  results.classList.remove("hide");
 }
 
-// Write click event listener for 'button' and call the showMinMax function
 button.addEventListener("click", function () {
-    showMinMax(expenses);
-    button.disabled = true;
+  showMinMax(expenses);
+  button.disabled = true;
 })
